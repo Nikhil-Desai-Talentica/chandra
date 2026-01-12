@@ -57,6 +57,7 @@ def save_merged_output(
     all_markdown = []
     all_html = []
     all_metadata = []
+    all_chunks = []
     total_tokens = 0
     total_chunks = 0
     total_images = 0
@@ -75,6 +76,8 @@ def save_merged_output(
         total_tokens += result.token_count
         total_chunks += len(result.chunks)
         total_images += len(result.images)
+
+        all_chunks.append(result.chunks)
 
         page_metadata = {
             "page_num": page_num,
@@ -117,6 +120,11 @@ def save_merged_output(
     metadata_path = file_output_dir / f"{safe_name}_metadata.json"
     with open(metadata_path, "w", encoding="utf-8") as f:
         json.dump(metadata, f, indent=2)
+
+    # Save all chunks
+    chunks_path = file_output_dir / f"{safe_name}_chunks.json"
+    with open(chunks_path, "w", encoding="utf-8") as f:
+        json.dump(all_chunks, f, indent=2)
 
     click.echo(f"  Saved: {markdown_path} ({len(results)} page(s))")
 
